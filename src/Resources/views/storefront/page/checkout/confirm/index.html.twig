@@ -1,9 +1,11 @@
 {% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
 
-{# Seite „Zahlung abschließen / Bestellung bearbeiten“ (Konto) baut auf dieser Vorlage auf,
-   hat aber ein eigenes Formular (Zahlungsart ändern, erneut bezahlen). Dort bleibt alles
-   im Shopware-Original, sonst würde das falsche Formular abgeschickt. #}
-{% set wfDesign = theme_config('wf-checkout-design') and not (page.order is defined and page.order) %}
+{% set wfDesign = theme_config('wf-checkout-design') %}
+{# Auch Grundlage für „Zahlung abschließen“ (Konto > Bestellung bearbeiten): dort gibt es keinen
+   Warenkorb, die Positionen kommen aus der Bestellung. Das Formular liefert dann
+   page/account/order/index.html.twig (eigenes Ziel: Bestellung aktualisieren). #}
+{% set wfIsOrderEdit = page.order is defined and page.order %}
+{% set wfPositionCount = wfIsOrderEdit ? (page.order.lineItems|default([])|length) : (page.cart.lineItems|default([])|length) %}
 
 {% block page_checkout %}
     {% if wfDesign %}
@@ -21,7 +23,7 @@
         <div class="wf-confirm-head">
             <h1 class="confirm-main-header">{{ 'checkout.confirmHeader'|trans|sw_sanitize }}</h1>
             <span class="confirm-main-header-item-counter">
-                {{ 'wfTheme.checkout.positions'|trans({'%count%': page.cart.lineItems|length})|sw_sanitize }}
+                {{ 'wfTheme.checkout.positions'|trans({'%count%': wfPositionCount})|sw_sanitize }}
             </span>
         </div>
     {% else %}
@@ -46,7 +48,7 @@
                     <div class="wf-card-head">
                         <div class="card-title">{{ 'wfTheme.checkout.orderTitle'|trans|sw_sanitize }}</div>
                         <span class="wf-card-head-meta">
-                            {{ 'wfTheme.checkout.positions'|trans({'%count%': page.cart.lineItems|length})|sw_sanitize }}
+                            {{ 'wfTheme.checkout.positions'|trans({'%count%': wfPositionCount})|sw_sanitize }}
                         </span>
                     </div>
 
@@ -54,7 +56,7 @@
                         {{ block('page_checkout_confirm_table_items') }}
                     </ul>
 
-                    {% if config('core.cart.showCustomerComment') %}
+                    {% if config('core.cart.showCustomerComment') and not wfIsOrderEdit %}
                         {% set wfCommentKey = constant('Shopware\\Core\\Checkout\\Order\\SalesChannel\\OrderService::CUSTOMER_COMMENT_KEY') %}
                         <div class="checkout-customer-comment-control wf-comment">
                             <label class="form-label" for="{{ wfCommentKey }}">

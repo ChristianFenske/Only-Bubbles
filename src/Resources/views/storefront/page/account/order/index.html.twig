@@ -1,5 +1,70 @@
 {% sw_extends '@Storefront/storefront/page/account/order/index.html.twig' %}
 
+{#
+    „Zahlung abschließen“ / Bestellung bearbeiten (Konto) im neuen W&F-Design.
+    Baut auf der Checkout-Seite „Bestellung prüfen“ auf (gleiche Karten, dunkle Summenkarte).
+    Wichtig: In der Summenkarte steht hier das Formular dieser Seite
+    (Ziel: Bestellung aktualisieren / erneut bezahlen), nicht das Bestellformular des Checkouts.
+    Der Button kommt über block('page_checkout_confirm_form_submit') – damit bleiben
+    Shopware- und PayPal-Teile (PayPal-Buttons, Rechnungskauf-Hinweis) vollständig erhalten.
+#}
+{% set wfDesign = theme_config('wf-checkout-design') %}
+
+{# In der dunklen Summenkarte: AGB-Hinweis, Formular, Button, ggf. Stornieren #}
+{% block page_checkout_aside_actions_inner %}
+    {% if wfDesign %}
+        <div class="confirm-tos wf-order-edit-tos">
+            <p class="revocation-notice">{{ block('page_checkout_confirm_tos_control') }}</p>
+        </div>
+
+        <div class="checkout-aside-action">
+            <form id="confirmOrderForm"
+                  action="{{ path('frontend.account.edit-order.update-order', { orderId: page.order.id }) }}"
+                  data-form-submit-loader="true"
+                  data-form-preserver="true"
+                  method="post">
+                {{ block('page_checkout_aside_actions_payment_method_id') }}
+
+                {% set paymentMethodInvalid = true %}
+                {% for payment in page.paymentMethods %}
+                    {% if payment.id is same as(page.selectedPaymentMethodId) %}
+                        {% set paymentMethodInvalid = false %}
+                    {% endif %}
+                {% endfor %}
+
+                {{ block('page_checkout_confirm_form_submit') }}
+            </form>
+
+            {{ block('page_checkout_aside_cancel_order_modal_toggle') }}
+            {{ block('page_checkout_aside_cancel_order_modal_content') }}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# Unter der Karte wie im Checkout: Vertrauens-Box statt eines zweiten Formulars #}
+{% block page_checkout_aside_actions %}
+    {% if wfDesign %}
+        {% sw_include '@WeineFeinkostTheme/storefront/component/wf/trust-box.html.twig' %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# Button „Bestellung aktualisieren“ im Gold-Stil des Checkouts #}
+{% block page_checkout_confirm_form_submit %}
+    {% if wfDesign %}
+        {% set wfLockIcon %}{% sw_icon 'lock-closed' style { size: 'xs' } %}{% endset %}
+        {{ parent()|replace({
+            'class="btn btn-primary"': 'class="btn btn-primary btn-lg wf-btn-gold"',
+            'type="submit">': 'type="submit">' ~ wfLockIcon
+        })|raw }}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
 {% block base_esi_footer %}
     {% sw_include '@Storefront/storefront/layout/footer.html.twig' %}
 {% endblock %}
