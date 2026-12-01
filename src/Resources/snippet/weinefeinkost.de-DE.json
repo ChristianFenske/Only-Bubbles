@@ -17,7 +17,7 @@
         },
         "cart": {
             "addByNumber": "Artikel per Artikelnummer hinzufügen",
-            "bottles": "{1} 1 Flasche|]1,Inf[ %count% Flaschen",
+            "bottles": "{0} 0 Flaschen|{1} 1 Flasche|]1,Inf[ %count% Flaschen",
             "breadcrumbHome": "Start",
             "breadcrumbLabel": "Brotkrumen-Navigation",
             "clearCart": "Warenkorb leeren",
@@ -47,7 +47,7 @@
             "loginHint": "Sie sind bereits Kunde?",
             "loginLink": "Hier einloggen",
             "orderTitle": "Ihre Bestellung",
-            "positions": "{1} 1 Position|]1,Inf[ %count% Positionen",
+            "positions": "{0} 0 Positionen|{1} 1 Position|]1,Inf[ %count% Positionen",
             "summary": "Zusammenfassung",
             "termsFull": "Ich habe die %tosModalTagOpen%AGB%tosModalTagClose% gelesen und bin mit ihnen einverstanden. Die %privacyModalTagOpen%Datenschutzhinweise%privacyModalTagClose% habe ich zur Kenntnis genommen. Den %legalGuaranteeNoticeModalTagOpen%Hinweis zur gesetzlichen Gewährleistung%legalGuaranteeNoticeModalTagClose% habe ich zur Kenntnis genommen."
         },
@@ -83,7 +83,7 @@
             "teaserCta": "Zur Auswahl",
             "searchCountry": "Land oder Region suchen …",
             "countries": "Länder",
-            "regions": "{1} 1 Region|]1,Inf[ %count% Regionen",
+            "regions": "{0} 0 Regionen|{1} 1 Region|]1,Inf[ %count% Regionen",
             "allFrom": "Alle Weine aus %name%",
             "countryEyebrow": "Weinland entdecken",
             "countryCta": "Jetzt entdecken",

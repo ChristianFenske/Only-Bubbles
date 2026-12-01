@@ -17,7 +17,7 @@
         },
         "cart": {
             "addByNumber": "Add item by product number",
-            "bottles": "{1} 1 bottle|]1,Inf[ %count% bottles",
+            "bottles": "{0} 0 bottles|{1} 1 bottle|]1,Inf[ %count% bottles",
             "breadcrumbHome": "Home",
             "breadcrumbLabel": "Breadcrumb",
             "clearCart": "Empty cart",
@@ -47,7 +47,7 @@
             "loginHint": "Already a customer?",
             "loginLink": "Log in here",
             "orderTitle": "Your order",
-            "positions": "{1} 1 item|]1,Inf[ %count% items",
+            "positions": "{0} 0 items|{1} 1 item|]1,Inf[ %count% items",
             "summary": "Summary",
             "termsFull": "I have read and accept the %tosModalTagOpen%terms and conditions%tosModalTagClose%. I have taken note of the %privacyModalTagOpen%privacy policy%privacyModalTagClose%. I have taken note of the %legalGuaranteeNoticeModalTagOpen%notice on the legal guarantee%legalGuaranteeNoticeModalTagClose%."
         },
@@ -83,7 +83,7 @@
             "teaserCta": "Discover",
             "searchCountry": "Search country or region …",
             "countries": "Countries",
-            "regions": "{1} 1 region|]1,Inf[ %count% regions",
+            "regions": "{0} 0 regions|{1} 1 region|]1,Inf[ %count% regions",
             "allFrom": "All wines from %name%",
             "countryEyebrow": "Discover wine country",
             "countryCta": "Discover now",
