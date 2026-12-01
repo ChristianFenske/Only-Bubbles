@@ -407,3 +407,11 @@
     .main-navigation-menu .dropdown-menu.wf-mega.show,
     .wf-mega-teaser-bubble { animation: none; }
 }
+
+// Mega-Menü: saisonale Kategorie (z. B. „Weihnachtsweine“) leicht rot hinterlegt
+.wf-mega-link.wf-mega-link-highlight {
+    background: $wf-gold-soft;
+    color: $wf-gold-700;
+
+    &:hover { background: darken($wf-gold-soft, 4%); }
+}

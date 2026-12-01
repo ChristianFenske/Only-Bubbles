@@ -102,7 +102,7 @@
     {% if wfCat.type == 'folder' %}
         <span class="wf-mega-link">{{ wfCat.translated.name }}</span>
     {% else %}
-        <a class="wf-mega-link nav-item-{{ wfCat.id }}-link"
+        <a class="wf-mega-link{% if 'weihnacht' in wfCat.translated.name|lower %} wf-mega-link-highlight{% endif %} nav-item-{{ wfCat.id }}-link"
            href="{{ wfCat.seoUrl }}"
            {% if wfCat.shouldOpenInNewTab %}target="_blank"{% if wfCat.linkType == 'external' %} rel="noopener noreferrer"{% endif %}{% endif %}
            title="{{ wfCat.translated.name }}">{{ wfCat.translated.name }}</a>

@@ -18,6 +18,7 @@
 	},
     "detail": {
 		"deliveryNormal": "auf Lager, Lieferzeit ca. 2-3 Werktage",
+		"deliveryPackage12": "auf Lager, Lieferzeit ca. 5-6 Werktage",
 		"sku": "Artikelnr.",
 		"inhaltsangabenLabel": "Inhaltsangaben",
 		"inhaltLabel": "Inhalt",

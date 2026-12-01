@@ -42,7 +42,12 @@
 			<link itemprop="availability" href="https://schema.org/InStock">
 			<p class="delivery-information delivery-available">
 				<span class="delivery-status-indicator bg-success"></span>
-				{{ 'detail.deliveryNormal'|trans }}
+				{# 12er-Sparpakete (Name enthält „12er“) werden gesondert gepackt: 5–6 Werktage #}
+				{% if '12er' in (product.translated.name ?? product.name ?? '')|lower %}
+					{{ 'detail.deliveryPackage12'|trans }}
+				{% else %}
+					{{ 'detail.deliveryNormal'|trans }}
+				{% endif %}
 			</p>
         {% elseif (product.stock >= product.minPurchase or (isDigitalProduct and not product.isCloseout)) and product.deliveryTime %}
             {% block component_delivery_information_available %}
