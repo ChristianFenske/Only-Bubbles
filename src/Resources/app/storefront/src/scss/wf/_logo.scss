@@ -1,13 +1,14 @@
 // ===========================================================================
-// W&F — Logo im Desktop-Header senkrecht mittig (auf Höhe des Menüs)
+// W&F — Logo im Desktop-Header senkrecht mittig
+// Die Kopfzeile ist so hoch wie die Logo-Spalte (95 px, base.scss). Statt 24 px
+// Abstand oben wird das Logo in diesen 95 px mittig ausgerichtet.
 // ===========================================================================
 
 @media (min-width: 1351px) {
     header.header-main .header-row .header-logo-col {
         display: flex;
         align-items: center;
-        align-self: stretch;
-        height: auto;
+        height: 95px; // Höhe der Kopfzeile wie im Theme
         padding-top: 0;
         padding-bottom: 0;
 
